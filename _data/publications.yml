@@ -19,6 +19,8 @@
 #   status        published | forthcoming | cond_accept | rr | under_review | working | wip
 #   topics        any of: pk gender pmsc methods
 #   grad / ext    CV co-author flags ( * grad student, dagger external )
+#   online_first  true if published online ahead of an issue (adds "(online first)"
+#                 after the venue on the Research card)
 #   jmp           true on the job-market paper
 #   dtag          optional small tag in the card status column (e.g. Database)
 #   abstract      detail text shown under an "Abstract" label
@@ -55,6 +57,7 @@
   coauthors: ["Douglas B. Atkinson", "Rebecca Dudley", "Zach Warner"]
   venue: "International Political Science Review"
   status: published
+  online_first: true
   topics: [pk]
   grad: false
   ext: true
@@ -89,12 +92,12 @@
 - id: women_peace
   title: "Women, Peace, and Participation"
   coauthors: []
-  venue: "Handbook on Gender and Development, Palgrave Macmillan"
+  venue: "Handbook on Gender and Development"
   status: forthcoming
   topics: [gender]
   grad: false
   ext: false
-  desc: "A chapter in the <i>Handbook on Gender and Development: Critical Engagements with Gender and Social Justice</i>, edited by Rao, Gideon, Theuerkauf, and Philip (Palgrave Macmillan, forthcoming 2027)."
+  desc: "A chapter in the <i>Handbook on Gender and Development: Critical Engagements with Gender and Social Justice</i>, edited by Nitya Rao, Jasmine Gideon, Ulrike Theuerkauf, and Shannon Philip (Palgrave Macmillan, forthcoming 2027)."
   links: []
   cv:
     section: other
@@ -105,20 +108,23 @@
     year: 2027
 
 - id: whats_in_a_name
-  title: "What's in a Name? Implications of Overusing 'Sub-Saharan Africa'"
+  title: 'What''s in a Name? Implications of Overusing "Sub-Saharan Africa"'
+  title_cv: 'What''s in a Name? Implications of Overusing ‘Sub-Saharan Africa’'
   coauthors: ["Mitushi Mukherjee"]
   venue: "International Studies Perspectives"
   status: published
+  online_first: true
   topics: [methods]
   grad: true
   ext: true
-  desc: "Published online as an advance article in <i>International Studies Perspectives</i>."
+  abstract: 'Do names matter? In this paper, we demonstrate that there are two distinct but interlinked reasons to critically evaluate the use of the phrase "sub-Saharan Africa" in political science research. First, we provide historical evidence on the origin of the phrase, highlighting its inception in Western conceptions of race used to separate "Arab" and "Black" Africa. Next, we show how the terminology is often used beyond its intended scope, as researchers make broad generalizations not supported by theory. We substantiate our argument by qualitatively coding articles in top political science journals, and contextualizing its current use. We find that scholars frequently use "sub-Saharan Africa" superficially, as a control variable or shorthand, without theoretical justification or attention to the region''s social and political diversity. Finally, we discuss how the discipline can move forward, centering reflection and decolonizing research.'
   links:
+    - {label: "PDF", url: "https://www.skytheacademic.com/files/whats_in_a_name.pdf"}
     - {label: "Article (DOI)", url: "https://doi.org/10.1093/isp/ekag017"}
   cv:
     section: journal
     order: 3
-    pages: "Advance article."
+    pages: "Online first."
 
 - id: who_keeps
   title: "Who Keeps the Peace? Gendered Effects in UN Peacekeeping"
@@ -141,24 +147,8 @@
     order: 1
     items: ["ISA Midwest Lynne Rienner Award", "ISA IO Section Finkelstein Prize Special Mention"]
 
-- id: all_about_base
-  title: "All About that Base... No Trouble. The Gravity of Peacekeeping Bases"
-  coauthors: []
-  status: working
-  topics: [pk]
-  grad: false
-  ext: false
-  desc: "Current draft and replication materials available below."
-  links:
-    - {label: "Current draft", url: "https://www.skytheacademic.com/files/all_about_that_base.pdf"}
-    - {label: "Replication archive", url: "https://github.com/skytheacademic/all_about_that_base"}
-  cv:
-    section: inprogress
-    order: 4
-
 - id: double_delegation
-  title: "Double Delegation: The UN Private Security Contractor Database"
-  title_cv: "Double Delegation: An Exploration and Construction of the UN Private Security Contractor Database"
+  title: "Double Delegation: An Exploration and Construction of the UN Private Security Contractor Database"
   coauthors: []
   status: working
   topics: [pmsc]
@@ -172,9 +162,23 @@
     section: inprogress
     order: 3
 
+- id: all_about_base
+  title: "All About That Base... No Trouble. The Gravity of Peacekeeping Bases"
+  coauthors: []
+  status: working
+  topics: [pk]
+  grad: false
+  ext: false
+  abstract: "Do United Nations (UN) peacekeeping bases impact violence? The existing literature on civilian protection from the UN focuses on the peacekeepers themselves, which obscures the effect peacekeeping bases may have on the locales they deploy to. In addition, little research examines peacekeeping bases as potential sources of violence reduction. In this research note, I provide the first empirical evidence that peacekeeping bases change violence outcomes. Peacekeeping bases signal to local actors the presence of the UN, meaning larger bases with a more imposing physical presence should reduce violence against civilians through a greater gravity. With an empirical design utilizing recent advances in difference-in-differences, I explore the effects of peacekeeping bases on state and rebel violence, showing how the largest peacekeeping bases decrease civilian victimization by state actors with few effects on rebel violence. These results highlight the importance of deciding where peacekeeping bases are placed as an additional source of civilian protection."
+  links:
+    - {label: "Current draft", url: "https://www.skytheacademic.com/files/all_about_that_base.pdf"}
+    - {label: "Replication archive", url: "https://github.com/skytheacademic/all_about_that_base"}
+  cv:
+    section: inprogress
+    order: 4
+
 - id: beyond_negative
   title: "Beyond Negative Peace: Do UN Peacekeepers Decrease Security and Trust Concerns?"
-  title_cv: "Beyond Negative Peace: Do UN Peacekeepers decrease security and trust concerns?"
   coauthors: ["Catalina Vega-Méndez"]
   status: wip
   topics: [pk]
@@ -188,7 +192,6 @@
 
 - id: alexander
   title: "Alexander or Ozymandias? Russia's PMC-Driven Foreign Policy in Africa"
-  title_cv: "Alexander or Ozymandias?: Russia's PMC Driven Foreign Policy in Africa"
   coauthors: ["Matthew Kyle Ellis"]
   status: wip
   topics: [pmsc]

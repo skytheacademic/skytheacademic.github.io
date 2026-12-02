@@ -58,25 +58,31 @@ def wire_input(cv, inputname, start_anchor, end_anchor):
     return cv[:a]+"\n"+inc+"\n\n"+cv[b:]
 
 # ====================== PUBLICATIONS ======================
-RES_STATUS = {"published":("Published",4),"forthcoming":("Forthcoming",4),"rr":("R&amp;R",3),
-              "cond_accept":("Conditionally accepted",4),
-              "under_review":("Under review",2),"working":("Working paper",1),"wip":("Work in progress",1)}
+# status -> (card label, tracker stage of N_STAGES)
+# 1 work in progress, 2 working paper, 3 in review, 4 accepted, 5 published
+N_STAGES = 5
+RES_STATUS = {"published":("Published",5),"forthcoming":("Forthcoming",4),
+              "cond_accept":("Conditionally accepted",4),"rr":("R&amp;R",3),
+              "under_review":("Under review",3),"working":("Working paper",2),"wip":("Work in progress",1)}
+# Research grid order: most advanced status first; YAML order breaks ties.
+STATUS_RANK = {s:i for i,s in enumerate(["published","forthcoming","cond_accept","rr","under_review","working","wip"])}
 TOPIC_LABEL = {"pk":"Peacekeeping","gender":"Gender","pmsc":"PMSCs","methods":"Methods"}
 def track(n):
     o=[]
-    for i in range(1,5):
+    for i in range(1,N_STAGES+1):
         o.append('<span class="dot on"></span>' if i<=n else '<span class="dot"></span>')
-        if i<4: o.append('<span class="ln on"></span>' if i<n else '<span class="ln"></span>')
+        if i<N_STAGES: o.append('<span class="ln on"></span>' if i<n else '<span class="ln"></span>')
     return "".join(o)
 def pub_card(e):
     dt=" ".join(e["topics"]); pills="".join('<span class="pill %s">%s</span>'%(t,TOPIC_LABEL[t]) for t in e["topics"])
     label,stage=RES_STATUS[e["status"]]
     dtag='<span class="dtag">%s</span>'%e["dtag"] if e.get("dtag") else ""
-    stat='<div class="stat"><span class="stagelbl">%s</span><div class="track" role="img" aria-label="Stage %d of 4">%s</div>%s</div>'%(label,stage,track(stage),dtag)
+    stat='<div class="stat"><span class="stagelbl">%s</span><div class="track" role="img" aria-label="Stage %d of %d">%s</div>%s</div>'%(label,stage,N_STAGES,track(stage),dtag)
     tags='<div class="tags"><div class="topics">%s</div>%s</div>'%(pills,stat)
     co=e.get("coauthors") or []
     mauth='<span class="m-auth">with %s</span>'%research_authors(co) if co else ""
-    mven='<span class="m-ven">%s</span>'%e["venue"] if e.get("venue") else ""
+    venue=e.get("venue","")+(" (online first)" if e.get("venue") and e.get("online_first") else "")
+    mven='<span class="m-ven">%s</span>'%venue if venue else ""
     meta='<div class="meta">%s%s</div>'%(mauth,mven) if (mauth or mven) else ""
     awards=""
     if e.get("awards"):
@@ -108,7 +114,12 @@ def pub_cv(e):
         elif st=="under_review": stext="\\textit{Under Review, %s}."%venue
         elif st=="working": stext="\\textit{Working Paper}."
         else: stext="\\textit{Work in progress}."
-        link=" \\href{%s}\\faFilePdf"%e["links"][0]["url"] if e.get("links") else ""
+        # PDF icon only for an actual PDF; otherwise fall back to a generic link icon.
+        links=e.get("links") or []
+        pdf=next((l for l in links if l["url"].lower().endswith(".pdf")), None)
+        if pdf: link=" \\href{%s}\\faFilePdf"%pdf["url"]
+        elif links: link=" \\href{%s}\\faLink"%links[0]["url"]
+        else: link=""
         body="``%s”%s. %s%s"%(title,auth,stext,link)
         if cv.get("items"):
             items="".join("\n    \\item %s"%it for it in cv["items"])
@@ -216,7 +227,7 @@ def main():
     rm=open(P("_pages","research.md"), encoding="utf-8").read()
     s=rm.index('<div class="grid" id="grid">'); fig=rm.index('<h3 class="psec">Selected figures</h3>')
     ge=rm.rindex("</div>",s,fig)+len("</div>")
-    grid='<div class="grid" id="grid">\n'+"\n".join(pub_card(e) for e in pubs if e.get("show_on_research",True))+"\n</div>"
+    grid='<div class="grid" id="grid">\n'+"\n".join(pub_card(e) for e in sorted((e for e in pubs if e.get("show_on_research",True)), key=lambda e:STATUS_RANK[e["status"]]))+"\n</div>"
     open(P("_pages","research.md"),"w", encoding="utf-8").write(rm[:s]+grid+rm[ge:])
 
     # --- presentations.md ---
